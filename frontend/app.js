@@ -8,7 +8,7 @@ async function load() {
     li.textContent = t.title + (t.done ? ' (done)' : '');
     li.onclick = async () => { await fetch('/api/todos/' + t.id, { method: 'PUT' }); load(); };
     const del = document.createElement('button');
-    del.textContent = 'x';
+    ##del.textContent = 'x';
     del.onclick = async (e) => { e.stopPropagation(); await fetch('/api/todos/' + t.id, { method: 'DELETE' }); load(); };
     li.appendChild(del);
     list.appendChild(li);
